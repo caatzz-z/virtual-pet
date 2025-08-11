@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Virtual Pet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Menu -->
+    <div id="menu">
+        <img src="background.png" class="background" alt="Background">
+        <div class="pet-buttons">
+            <img src="menuBtn_cat.png" class="menu-pet-btn" data-pet="cat" alt="Cat">
+            <img src="menuBtn_bunny.png" class="menu-pet-btn" data-pet="bunny" alt="Bunny">
+            <img src="menuBtn_bear.png" class="menu-pet-btn" data-pet="bear" alt="Bear">
+            <img src="menuBtn_dog.png" class="menu-pet-btn" data-pet="dog" alt="Dog">
+        </div>
+        <img src="menuBtn_pick.png" id="pickBtn" style="display:none;" alt="Pick">
+    </div>
+
+    <!-- Game -->
+    <div id="game" style="display:none;">
+        <img src="background.png" class="background" alt="Background">
+
+        <div class="pet-container">
+            <img id="petImage" alt="Pet">
+            <img id="speechBubble" alt="Speech">
+        </div>
+
+        <div class="bars">
+            <div class="bar-container">
+                <div class="bar-label">Happiness</div>
+                <div class="bar-bg">
+                    <div id="happinessBar" class="bar" style="background:#ff4280;"></div>
+                </div>
+            </div>
+            <div class="bar-container">
+                <div class="bar-label">Hunger</div>
+                <div class="bar-bg">
+                    <div id="hungerBar" class="bar" style="background:#6963ff;"></div>
+                </div>
+            </div>
+            <div class="bar-container">
+                <div class="bar-label">Energy</div>
+                <div class="bar-bg">
+                    <div id="energyBar" class="bar" style="background:#fffe60;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <img src="button_feed.png" id="feedBtn" alt="Feed">
+            <img src="button_happy.png" id="playBtn" alt="Play">
+            <img src="button_energy.png" id="sleepBtn" alt="Sleep">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

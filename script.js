@@ -5,7 +5,6 @@ let energy = 100;
 let blinkTimeout;
 let isSleepy = false;
 
-// Menu selection
 document.querySelectorAll(".menu-pet-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     selectedPet = btn.dataset.pet;
@@ -13,7 +12,6 @@ document.querySelectorAll(".menu-pet-btn").forEach((btn) => {
   });
 });
 
-// Pick button → start game
 document.getElementById("pickBtn").addEventListener("click", () => {
   if (selectedPet) {
     document.getElementById("menu").style.display = "none";
@@ -26,7 +24,6 @@ document.getElementById("pickBtn").addEventListener("click", () => {
   }
 });
 
-// Action buttons
 document.getElementById("feedBtn").addEventListener("click", () => {
   hunger = Math.min(100, hunger + 20);
   updateBars();
@@ -47,14 +44,12 @@ document.getElementById("sleepBtn").addEventListener("click", () => {
   updateSpeechBubble();
 });
 
-// Update bars
 function updateBars() {
   document.getElementById("happinessBar").style.width = happiness + "%";
   document.getElementById("hungerBar").style.width = hunger + "%";
   document.getElementById("energyBar").style.width = energy + "%";
 }
 
-// Update speech bubble
 function updateSpeechBubble() {
   if (energy <= 30) {
     isSleepy = true;
@@ -69,7 +64,6 @@ function updateSpeechBubble() {
   }
 }
 
-// Blink every 15–30 seconds
 function startBlinking() {
   function blinkOnce() {
     if (!isSleepy) {
@@ -90,7 +84,6 @@ function startBlinking() {
   scheduleNextBlink();
 }
 
-// Stats decrease over time — SPEED UP HERE by changing 5000 to 2000
 function decreaseStats() {
   setInterval(() => {
     happiness = Math.max(0, happiness - 1);
@@ -98,5 +91,6 @@ function decreaseStats() {
     energy = Math.max(0, energy - 1);
     updateBars();
     updateSpeechBubble();
-  }, 2000); // every 2 seconds now (moderate speed)
+  }, 2000);
 }
+
